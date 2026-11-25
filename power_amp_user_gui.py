@@ -31,6 +31,7 @@ from power_amp_lib import (
     ValidationError,
     POWER_GOAL_MIN_DBM,
     POWER_GOAL_MAX_DBM,
+    POWER_GOAL_SPEC_MAX_DBM,
     PDISS_LIMIT_MARGIN_W,
     PROTECTION_OVERRIDES
 )
@@ -223,7 +224,7 @@ class PowerAmplifierUserGUI:
         
         ttk.Button(power_row, text="Set", command=self.set_agc_limit).pack(side=tk.LEFT, padx=5)
         
-        ttk.Label(power_row, text=f"(Max: {POWER_GOAL_MAX_DBM} dBm)", 
+        ttk.Label(power_row, text=f"(Max: {POWER_GOAL_SPEC_MAX_DBM} dBm)", 
                   foreground="gray").pack(side=tk.LEFT, padx=10)
         
         # MCU Reset button (in control frame)
@@ -1146,8 +1147,9 @@ class PowerAmplifierUserGUI:
         warning = ttk.Label(
             parent,
             text=("Advanced protection overrides. Disabling safety protections can "
-                  "permanently damage the amplifier and voids the warranty. Each "
-                  "override is recorded permanently in the device."),
+                  "permanently damage the amplifier and changes how warranty claims "
+                  "are handled (the warranty is not voided). Each override is "
+                  "recorded permanently in the device."),
             foreground="#b00000", wraplength=620, justify="left")
         warning.pack(anchor="w", pady=(0, 10))
 
@@ -1186,7 +1188,8 @@ class PowerAmplifierUserGUI:
             if not messagebox.askyesno(
                     "Unlock Protection Overrides",
                     "Disabling safety protections can damage the amplifier and is "
-                    "recorded permanently in the device (warranty).\n\nContinue?"):
+                    "recorded permanently in the device. This changes how warranty "
+                    "claims are handled (it does not void the warranty).\n\nContinue?"):
                 self.prot_unlock_var.set(False)
                 return
             try:

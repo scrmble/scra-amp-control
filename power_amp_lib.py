@@ -140,7 +140,8 @@ _PROTECTION_OVERRIDE_REGS = {key: reg for key, reg, _ in PROTECTION_OVERRIDES}
 
 # Power goal limits
 POWER_GOAL_MIN_DBM = 30.0
-POWER_GOAL_MAX_DBM = 52.4  # User cap
+POWER_GOAL_MAX_DBM = 100.0      # Absolute input cap accepted by the tools
+POWER_GOAL_SPEC_MAX_DBM = 51.8  # Rated maximum shown to users
 
 # AGC firmware bit for exposed Pdiss limiting appeared in v31.
 # Older firmware must use the fallback 3 W heuristic instead.
@@ -895,7 +896,8 @@ Status Fields (shown with --status):
     group.add_argument("--status", "-s", action="store_true",
                        help="Read and display amplifier status")
     group.add_argument("--set-agc-limit", type=float, metavar="DBM",
-                       help=f"Set AGC limit in dBm (max: {POWER_GOAL_MAX_DBM})")
+                       help=f"Set AGC limit in dBm (rated max: {POWER_GOAL_SPEC_MAX_DBM}, "
+                            f"accepts up to {POWER_GOAL_MAX_DBM})")
     group.add_argument("--get-agc-limit", action="store_true",
                        help="Get current AGC limit")
     group.add_argument("--reset-ocp", action="store_true",
